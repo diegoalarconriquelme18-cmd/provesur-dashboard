@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>ProveSur — Dashboard Licitaciones</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ HEADER ═══════════════════════════════════ -->
+  <header class="app-header">
+
+    <div class="header-brand">
+      <div class="header-logo">🛒 <span>Prove</span>Sur · Licitaciones</div>
+      <button id="btn-refresh" class="btn-refresh">↻ Actualizar</button>
+    </div>
+
+    <div class="header-metrics">
+      <div class="metric-cell">
+        <span class="metric-cell-label">💰 Capital total</span>
+        <span class="metric-cell-value" id="capital-total">$500.000</span>
+        <button class="btn-edit-capital" id="btn-edit-capital">editar</button>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-cell-label">🔒 Comprometido</span>
+        <span class="metric-cell-value" id="capital-committed">$0</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-cell-label">✅ Disponible</span>
+        <span class="metric-cell-value" id="capital-disponible">$500.000</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-cell-label">📊 Activas</span>
+        <span class="metric-cell-value" id="licitaciones-activas">0</span>
+        <span class="metric-cell-label" style="color:rgba(255,255,255,0.5); margin-top:1px">⏳ por cobrar:
+          <span id="capital-pending" style="color:#FBBF24">$0</span>
+        </span>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ═══════════════════════════════ FILTER BAR ═══════════════════════════════════ -->
+  <div class="filter-bar">
+
+    <div class="filter-checkbox-group">
+      <input type="checkbox" id="filter-solo-rec">
+      <label for="filter-solo-rec">Solo 🟢 recomendadas</label>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Comuna</span>
+      <input type="text" id="filter-comuna" class="filter-input"
+             placeholder="Ej: Concepción" style="width:130px">
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Monto mín.</span>
+      <input type="number" id="filter-monto-min" class="filter-input"
+             value="200000" step="50000" style="width:110px">
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Monto máx.</span>
+      <input type="number" id="filter-monto-max" class="filter-input"
+             value="1500000" step="50000" style="width:110px">
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Buscar días</span>
+      <select id="filter-dias" class="filter-select">
+        <option value="1">Hoy</option>
+        <option value="2">Últimos 2 días</option>
+        <option value="3" selected>Últimos 3 días</option>
+        <option value="5">Últimos 5 días</option>
+        <option value="7">Última semana</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════ STATS BAR ════════════════════════════════════ -->
+  <div class="stats-bar">
+    <span>API: <strong id="count-api">—</strong> licitaciones</span>
+    <span>Filtradas para ProveSur: <strong id="count-filtradas">—</strong></span>
+    <span style="color:#9CA3AF; font-size:11px">Región Biobío · Aseo · $200K–$1,5M · Publicadas</span>
+    <button id="btn-clear-discarded" class="btn-clear-discarded">Restaurar descartadas</button>
+  </div>
+
+  <!-- ════════════════════════════════ MAIN CONTENT ════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Loading -->
+    <div id="loading" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p>Consultando API de Mercado Público…</p>
+    </div>
+
+    <!-- Error -->
+    <div id="error-box" class="error-box hidden">
+      <strong>⚠️ Error al conectar con la API</strong>
+      <p>No se pudo obtener datos de Mercado Público. Verifica tu conexión e intenta de nuevo.</p>
+      <p class="error-detail" id="error-text"></p>
+      <div style="margin-top:8px; font-size:12px; color:#6B7280;">
+        <strong>Posibles causas:</strong>
+        <ul style="margin:4px 0 0 16px; padding:0; line-height:1.6">
+          <li>El ticket API venció (solicitar uno nuevo en chilecompra.cl)</li>
+          <li>El proxy CORS está caído — reintenta en unos minutos</li>
+          <li>Sin conexión a internet</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cards grid -->
+    <div id="licitaciones-grid"></div>
+
+  </main>
+
+  <!-- ═══════════════════════════════ MODAL CAPITAL ════════════════════════════════ -->
+  <div id="modal-capital" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h2 class="modal-title">💰 Editar capital</h2>
+
+      <div class="modal-field">
+        <label for="input-capital-total">Capital total disponible (CLP)</label>
+        <input type="number" id="input-capital-total" class="modal-input"
+               placeholder="500000" step="10000">
+        <span class="modal-hint">El monto total que puedes comprometer en licitaciones</span>
+      </div>
+
+      <div class="modal-field">
+        <label for="input-capital-pending">Monto pendiente de cobro (CLP)</label>
+        <input type="number" id="input-capital-pending" class="modal-input"
+               placeholder="0" step="10000">
+        <span class="modal-hint">Licitaciones ganadas y entregadas, esperando pago del Estado</span>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn-modal-cancel">Cancelar</button>
+        <button id="btn-modal-save" class="btn-modal-save">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SCRIPTS ═══════════════════════════════════ -->
+  <script src="js/storage.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+
+</body>
+</html>

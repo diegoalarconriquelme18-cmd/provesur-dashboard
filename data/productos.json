@@ -1,0 +1,75 @@
+{
+  "quimicos": [
+    {
+      "nombre": "Cloro 5L",
+      "proveedor": "SORIAK",
+      "costo": 1450,
+      "requiere_isp": false,
+      "canal": "Privado / Retail"
+    },
+    {
+      "nombre": "Jabón líquido 5L",
+      "proveedor": "SORIAK",
+      "costo": 2800,
+      "requiere_isp": false,
+      "canal": "Todos"
+    },
+    {
+      "nombre": "Limpiapiso 5L",
+      "proveedor": "SORIAK",
+      "costo": 1450,
+      "requiere_isp": false,
+      "canal": "Todos"
+    },
+    {
+      "nombre": "Desengrasante 5L",
+      "proveedor": "SORIAK",
+      "costo": 2200,
+      "requiere_isp": false,
+      "canal": "Todos"
+    }
+  ],
+  "bolsas": [
+    {
+      "nombre": "Bolsa basura 50x70 cm",
+      "proveedor": "CONISIS",
+      "costo_rollo": 269,
+      "unidades_rollo": 10
+    },
+    {
+      "nombre": "Bolsa basura 70x90 cm",
+      "proveedor": "CONISIS",
+      "costo_rollo": 390,
+      "unidades_rollo": 10
+    }
+  ],
+  "papel": [
+    {
+      "nombre": "Papel higiénico Rendipel 6x300m",
+      "proveedor": "CONISIS",
+      "costo": 7555
+    },
+    {
+      "nombre": "Papel toalla 200m",
+      "proveedor": "CONISIS",
+      "costo": 3200
+    }
+  ],
+  "implementos": [
+    {
+      "nombre": "Escoba nylon",
+      "proveedor": "CONISIS",
+      "costo": 2800
+    },
+    {
+      "nombre": "Mopa plana 40cm",
+      "proveedor": "CONISIS",
+      "costo": 4500
+    },
+    {
+      "nombre": "Balde 12L",
+      "proveedor": "CONISIS",
+      "costo": 1800
+    }
+  ]
+}

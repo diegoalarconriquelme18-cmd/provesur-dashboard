@@ -1,0 +1,49 @@
+{
+  "requiere_isp": [
+    "desinfectante",
+    "sanitizante",
+    "registro sanitario",
+    "registro isp",
+    "amonio cuaternario",
+    "permetrina",
+    "tetrametrina",
+    "hospitalario",
+    "uso clínico",
+    "uso clinico",
+    "haccp",
+    "norma brc"
+  ],
+  "no_requiere_isp": [
+    "aseo general",
+    "limpieza general",
+    "productos de aseo",
+    "detergentes",
+    "limpieza de oficinas"
+  ],
+  "categoria_aseo": [
+    "aseo",
+    "limpieza",
+    "higiene",
+    "detergente",
+    "papel higiénico",
+    "papel higienico",
+    "bolsa basura",
+    "bolsas de basura",
+    "implementos de aseo",
+    "insumos de aseo",
+    "productos de aseo",
+    "jabón",
+    "jabon",
+    "escoba",
+    "mopa",
+    "paño de piso",
+    "cloro",
+    "blanqueador",
+    "limpiapiso",
+    "limpiapisos",
+    "trapeador",
+    "desengrasante",
+    "guantes de látex",
+    "papel toalla"
+  ]
+}
